@@ -1,6 +1,6 @@
 # auto-mas-plugin-ping
 
-AUTO-MASC 的 ICMP 连通性探测示例。WebUI、HTTP 接口和可选的自动巡检共用同一个 Cordis 服务。
+AUTO-MASC 开发契约的可运行插件示例，通过 ICMP 探测配置中的目标。WebUI、HTTP 接口和可选的自动巡检共用同一个 Cordis 服务。宿主仓库的契约位于 `.agents/skills/auto-masc-development/SKILL.md`。
 
 ## 在开发实例中加载
 
@@ -38,3 +38,7 @@ curl -X POST http://127.0.0.1:5141/api/plugins/ping/v1/run \
 ## 打包
 
 在插件目录运行 `npm ci` 和 `npm pack`。归档包含 JavaScript 入口、页面资源和随包携带的 Schemastery 依赖。第三方包发布后可通过市场的 npm 来源安装。市场的「从文件更换内置插件」用于内置插件归档。
+
+在插件市场按完整包名 `auto-mas-plugin-ping` 搜索，选择版本并安装。若安装流程提示重启，重启 Runtime 后在「插件配置」启用 Ping。[npm 包](https://www.npmjs.com/package/auto-mas-plugin-ping)
+
+开发契约更新时，同步核对并更新本示例的说明。示例涉及的接口、命令或行为发生变化时，一并修改实现并重新验证加载、探测和打包。
