@@ -1,0 +1,44 @@
+.masc-ping {
+  max-width: 44rem;
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--mas-border);
+  border-radius: 12px;
+  background: var(--mas-surface);
+  color: var(--mas-text);
+}
+
+.masc-ping dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.masc-ping dt { color: var(--mas-muted); }
+.masc-ping dd { margin: 4px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.masc-ping [data-status='reachable'] { color: var(--mas-success); }
+.masc-ping [data-status='error'],
+.masc-ping [data-status='dns-error'],
+.masc-ping [role='alert'] { color: var(--mas-danger); }
+.masc-ping [data-status='unreachable'],
+.masc-ping [data-status='timeout'] { color: var(--mas-warning); }
+
+.masc-ping-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.masc-ping button {
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--mas-border);
+  border-radius: 7px;
+  background: var(--mas-hover);
+  color: inherit;
+  cursor: pointer;
+}
+.masc-ping button:first-child { background: var(--mas-primary); color: var(--mas-on-primary); }
+.masc-ping button:disabled { opacity: 0.55; cursor: wait; }
+.masc-ping-note { color: var(--mas-muted); }
+.masc-ping-note,
+.masc-ping [role='alert'] { margin: 0; }
+.masc-ping-note:empty,
+.masc-ping [role='alert']:empty { display: none; }

@@ -1,0 +1,40 @@
+# auto-mas-plugin-ping
+
+AUTO-MASC 的 ICMP 连通性探测示例。WebUI、HTTP 接口和可选的自动巡检共用同一个 Cordis 服务。
+
+## 在开发实例中加载
+
+1. 将本目录放在主仓库的 `external/plugin-ping`。使用 Node.js 24 或更新版本，在插件目录运行 `npm ci`，再到主仓库根目录运行 `corepack yarn dev`。
+2. 打开终端显示的 WebUI，在「插件配置 → 加载插件」选择 `auto-mas-plugin-ping`，确认信任并加载。
+3. 在插件详情保存配置，再从侧栏进入「Ping 连通性」，或打开 `/plugin-ping`。点击「立即 Ping」执行探测，点击「刷新状态」读取最新结果。
+
+| 配置键 | 默认值 | 用途 |
+| --- | --- | --- |
+| `target` | `127.0.0.1` | 域名、IPv4 或 IPv6。可用 `localhost` 和 `::1` 验证。 |
+| `timeoutMs` | `2000` | 地址解析与 ICMP 探测共享的总超时，范围为 100 到 30,000 毫秒。 |
+| `intervalSeconds` | `0` | 自动巡检间隔，范围为 0 到 86,400 秒。设为 0 时关闭。 |
+
+探测由运行 MASC 的主机发出。页面的总耗时包含解析及进程运行时间。宿主需要具备发送 ICMP 的权限。Windows 使用系统 `PING.EXE`，Linux 使用 iputils 的 `ping`，macOS 按地址类型使用 `ping` 或 `ping6`。
+
+## 调用 HTTP 接口
+
+在开启 `MAS_TOKEN` 的独立实例中，使用用于启动实例的令牌。下面的地址应替换为实际的后端或 Vite 地址。
+
+```sh
+curl -X POST http://127.0.0.1:5141/api/plugins/ping/v1/run \
+  -H "Authorization: Bearer $MAS_TOKEN" \
+  -H 'Content-Type: application/json' \
+  --data '{}'
+```
+
+路由沿用宿主会话认证和管理员权限。请求体为 `{}`，目标以保存的配置为准。接口返回当前状态和最近一次探测结果，即使没有收到回包，也可读取结果原因。
+
+## 从示例学习插件接口
+
+- `index.mjs` 导出 Schemastery `Config`，提供 Cordis 服务，并在依赖 `mas.ui` 的作用域中通过 `ui.client`、`ui.scope` 和 `ui.route` 注册业务页面、查询、动作和 HTTP 接口。
+- 后端只保留当前探测和最近一次结果。并发触发共用同一个探测。停用或重新应用配置时，插件清除定时器并取消当前探测。
+- `client/index.mjs` 导出 `mount`，通过宿主的 `query` 与 `act` 调用服务，利用取消信号和 `dispose` 清理页面。CSS 限定在插件容器中。
+
+## 打包
+
+在插件目录运行 `npm ci` 和 `npm pack`。归档包含 JavaScript 入口、页面资源和随包携带的 Schemastery 依赖。第三方包发布后可通过市场的 npm 来源安装。市场的「从文件更换内置插件」用于内置插件归档。

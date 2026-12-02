@@ -1,0 +1,35 @@
+{
+  "name": "auto-mas-plugin-ping",
+  "version": "0.1.0",
+  "description": "在 AUTO-MASC 中检测配置目标的 ICMP 连通性",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "probe.mjs",
+    "client"
+  ],
+  "keywords": [
+    "auto-mas-plugin"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "schemastery": "3.18.0"
+  },
+  "bundledDependencies": [
+    "schemastery"
+  ],
+  "mas": {
+    "hidden": false,
+    "status": "developing",
+    "description": {
+      "zh": "在 AUTO-MASC 中检测配置目标的 ICMP 连通性"
+    },
+    "locales": [
+      "zh"
+    ]
+  }
+}
