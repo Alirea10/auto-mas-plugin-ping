@@ -32,6 +32,7 @@ curl -X POST http://127.0.0.1:5141/api/plugins/ping/v1/run \
 ## 从示例学习插件接口
 
 - `index.mjs` 导出 Schemastery `Config`，提供 Cordis 服务，并在依赖 `mas.ui` 的作用域中通过 `ui.client`、`ui.scope` 和 `ui.route` 注册业务页面、查询、动作和 HTTP 接口。
+- `target` 同时声明 `.required()` 和 `.default('127.0.0.1')`。支持此规则的 AUTO-MASC Runtime 会在目标留空时填入默认值，再校验并启动插件。
 - 后端只保留当前探测和最近一次结果。并发触发共用同一个探测。停用或重新应用配置时，插件清除定时器并取消当前探测。
 - `client/index.mjs` 导出 `mount`，通过宿主的 `query` 与 `act` 调用服务，利用取消信号和 `dispose` 清理页面。CSS 限定在插件容器中。
 

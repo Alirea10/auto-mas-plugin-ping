@@ -7,7 +7,7 @@ const serviceId = 'ping.probe'
 const endpoint = '/api/plugins/ping/v1/run'
 
 export const Config = Schema.transform(Schema.object({
-  target: Schema.string().default('127.0.0.1').description('检测目标，填写域名、IPv4 或 IPv6 地址。'),
+  target: Schema.string().required().default('127.0.0.1').description('检测目标，填写域名、IPv4 或 IPv6 地址。'),
   timeoutMs: Schema.natural().min(100).max(30_000)
     .default(2000).description('单次检测超时（毫秒，含域名解析）。'),
   intervalSeconds: Schema.natural().min(0).max(86_400)
