@@ -2,6 +2,8 @@
 
 AUTO-MASC 开发契约的可运行插件示例，通过 ICMP 探测配置中的目标。WebUI、HTTP 接口和可选的自动巡检共用同一个 Cordis 服务。宿主仓库的契约位于 `.agents/skills/auto-masc-development/SKILL.md`。
 
+Ping 是普通第三方开发工作区。宿主将它登记为本地插件；调试官方外仓时使用的 `MAS_OFFICIAL_PLUGIN_WORKSPACES` 只接受宿主登记的官方 ID。
+
 ## 在开发实例中加载
 
 1. 将本目录放在主仓库的 `external/plugin-ping`。使用 Node.js 24 或更新版本，在插件目录运行 `npm ci`，再到主仓库根目录运行 `corepack yarn dev`。
