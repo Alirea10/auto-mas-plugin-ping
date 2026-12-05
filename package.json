@@ -1,5 +1,9 @@
 {
   "name": "auto-mas-plugin-ping",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alirea10/auto-mas-plugin-ping.git"
+  },
   "version": "0.1.0",
   "description": "在 AUTO-MASC 中检测配置目标的 ICMP 连通性",
   "type": "module",
