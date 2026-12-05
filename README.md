@@ -6,6 +6,8 @@ Ping 是普通第三方开发工作区。宿主将它登记为本地插件；调
 
 维护 Ping 时可单独打开 `external/plugin-ping/`。在 MASC 根目录运行 `git -C external/plugin-ping rev-parse --show-toplevel`，即可确认 Ping 的仓根。源码、依赖和提交均在这个仓内管理。
 
+本版通过 `peerDependencies["@auto-mas/runtime"]` 声明支持 `^0.11.1`。市场安装和启动加载时，MASC 都会检查这个范围。`0.11.2` 在范围内，`0.12.0` 超出范围。开发依赖由 npm 安装，Runtime 由运行 Ping 的宿主提供。
+
 ## 在开发实例中加载
 
 1. 将本目录放在主仓库的 `external/plugin-ping`。使用 Node.js 24 或更新版本，在插件目录运行 `npm ci`，再到主仓库根目录运行 `corepack yarn dev`。
