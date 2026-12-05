@@ -2,7 +2,7 @@
 
 AUTO-MASC 开发契约的可运行插件示例，通过 ICMP 探测配置中的目标。WebUI、HTTP 接口和可选的自动巡检共用同一个 Cordis 服务。宿主仓库的契约位于 `.agents/skills/auto-masc-development/SKILL.md`。
 
-Ping 是普通第三方开发工作区。宿主将它登记为本地插件；调试官方外仓时使用的 `MAS_OFFICIAL_PLUGIN_WORKSPACES` 只接受宿主登记的官方 ID。
+Ping 是普通第三方开发工作区。宿主将它登记为本地插件；调试官方外仓时使用的 `MAS_OFFICIAL_PLUGIN_WORKSPACES` 只接受宿主登记的官方 ID。官方独立仓也可通过宿主检出目录的 `.mas-data/official-plugin-workspaces.json` 联调。Ping 直接从「加载插件」登记。
 
 ## 在开发实例中加载
 
