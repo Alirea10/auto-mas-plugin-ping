@@ -40,6 +40,17 @@ curl -X POST http://127.0.0.1:5141/api/plugins/ping/v1/run \
 - 后端只保留当前探测和最近一次结果。并发触发共用同一个探测。停用或重新应用配置时，插件清除定时器并取消当前探测。
 - `client/index.mjs` 导出 `mount`，通过宿主的 `query` 与 `act` 调用服务，利用取消信号和 `dispose` 清理页面。CSS 限定在插件容器中。
 
+## 扩展插件时保存文件
+
+Ping 的最近一次结果只保存在内存中。如果扩展插件需要保存报告，在 Cordis 组件的 `inject` 中声明 `mas.files`，再使用宿主选定的数据目录。例如以下代码会创建报告目录：
+
+```js
+const files = ctx.get('mas.files').forPlugin('auto-mas-plugin-ping')
+const reportsDirectory = await files.data('reports')
+```
+
+账号数据用 `await files.account(scriptId, accountId)`；单次任务用 `await files.work()`，任务结束后清理该目录。
+
 ## 打包
 
 在插件目录运行 `npm ci` 和 `npm pack`。归档包含 JavaScript 入口、页面资源和随包携带的 Schemastery 依赖。第三方包发布后可通过市场的 npm 来源安装。市场的「从文件更换内置插件」用于内置插件归档。
