@@ -47,3 +47,7 @@ curl -X POST http://127.0.0.1:5141/api/plugins/ping/v1/run \
 在插件市场按完整包名 `auto-mas-plugin-ping` 搜索，选择版本并安装。若安装流程提示重启，重启 Runtime 后在「插件配置」启用 Ping。[npm 包](https://www.npmjs.com/package/auto-mas-plugin-ping)
 
 开发契约更新时，同步核对并更新本示例的说明。示例涉及的接口、命令或行为发生变化时，一并修改实现并重新验证加载、探测和打包。
+
+## Runtime 重启
+
+从 Runtime 0.11.3 起，需要提供重启入口的插件可以注入 Cordis 服务 `mas.runtime-control`。将 UI 查询或操作处理器收到的当前用户 `actor` 传给 `canRestart(actor)` 和 `restart(actor)`。前者供页面判断是否显示按钮，后者再次检查权限、宿主支持和正在执行的任务。系统日志插件提供了带确认的调用示例。
