@@ -62,3 +62,7 @@ const reportsDirectory = await files.data('reports')
 从 Runtime 0.11.2 起，在「依赖管理」更新已安装的 Ping 时，宿主会卸载旧版并以现有配置加载新版。开发其他插件时，应将定时器、连接等资源绑定到 Cordis 作用域，在卸载时释放。确实需要全新进程才能切换版本的插件可在包清单声明 `"mas": { "restartRequired": true }`。用户选择稍后重启时，当前版本继续运行。
 
 开发契约更新时，同步核对并更新本示例的说明。示例涉及的接口、命令或行为发生变化时，一并修改实现并重新验证加载、探测和打包。
+
+## Runtime 重启
+
+从 Runtime 0.11.3 起，需要提供重启入口的插件可以注入 Cordis 服务 `mas.runtime-control`。将 UI 查询或操作处理器收到的当前用户 `actor` 传给 `canRestart(actor)` 和 `restart(actor)`。前者供页面判断是否显示按钮，后者再次检查权限、宿主支持和正在执行的任务。系统日志插件提供了带确认的调用示例。
