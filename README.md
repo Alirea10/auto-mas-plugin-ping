@@ -2,6 +2,8 @@
 
 AUTO-MASC 开发契约的可运行插件示例，通过 ICMP 探测配置中的目标。WebUI、HTTP 接口和可选的自动巡检共用同一个 Cordis 服务。宿主仓库的契约位于 `.agents/skills/auto-masc-development/SKILL.md`。
 
+插件市场从 `package.json` 的 `author.name` 显示开发者。复制示例时请替换作者名、个人主页和仓库地址。通过 GitHub Actions 发布也会保留署名。
+
 Ping 是普通第三方开发工作区。宿主将它登记为本地插件；调试官方外仓时使用的 `MAS_OFFICIAL_PLUGIN_WORKSPACES` 只接受宿主登记的官方 ID。官方独立仓也可通过宿主检出目录的 `.mas-data/official-plugin-workspaces.json` 联调。Ping 直接从「加载插件」登记。
 
 维护 Ping 时可单独打开 `external/plugin-ping/`。在 MASC 根目录运行 `git -C external/plugin-ping rev-parse --show-toplevel`，即可确认 Ping 的仓根。源码、依赖和提交均在这个仓内管理。
