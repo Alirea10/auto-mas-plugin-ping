@@ -6,7 +6,7 @@ Ping 是普通第三方开发工作区。宿主将它登记为本地插件；调
 
 维护 Ping 时可单独打开 `external/plugin-ping/`。在 MASC 根目录运行 `git -C external/plugin-ping rev-parse --show-toplevel`，即可确认 Ping 的仓根。源码、依赖和提交均在这个仓内管理。
 
-本版通过 `peerDependencies["@auto-mas/runtime"]` 声明支持 `^0.11.1`。市场安装和启动加载时，MASC 都会检查这个范围。`0.11.2` 在范围内，`0.12.0` 超出范围。开发依赖由 npm 安装，Runtime 由运行 Ping 的宿主提供。
+本版支持 Runtime `^0.13.0`。使用 `peerDependencies` 声明 Runtime 与 Schemastery 兼容范围，开发依赖提供本地探测所需的 Schemastery，用户环境由 npm 安装并与宿主共享实例。普通工具库使用 `dependencies`，不再将依赖目录写入归档。
 
 ## 在开发实例中加载
 
@@ -55,11 +55,11 @@ const reportsDirectory = await files.data('reports')
 
 ## 打包
 
-在插件目录运行 `npm ci` 和 `npm pack`。归档包含 JavaScript 入口、页面资源和随包携带的 Schemastery 依赖。第三方包发布后可通过市场的 npm 来源安装。市场的「从文件更换内置插件」用于内置插件归档。
+在插件目录运行 `npm ci` 和 `npm pack`。归档只包含入口、探测模块、页面资源和包说明。发布后可以通过市场的 npm 来源安装。
 
 在插件市场按完整包名 `auto-mas-plugin-ping` 搜索，选择版本并安装。若安装流程提示重启，重启 Runtime 后在「插件配置」启用 Ping。[npm 包](https://www.npmjs.com/package/auto-mas-plugin-ping)
 
-从 Runtime 0.11.2 起，在「依赖管理」更新已安装的 Ping 时，宿主会卸载旧版并以现有配置加载新版。开发其他插件时，应将定时器、连接等资源绑定到 Cordis 作用域，在卸载时释放。确实需要全新进程才能切换版本的插件可在包清单声明 `"mas": { "restartRequired": true }`。用户选择稍后重启时，当前版本继续运行。
+市场通过 npm 预检目标依赖树后安装选中的版本。开发其他插件时，应将定时器、连接等资源绑定到 Cordis 作用域，在卸载时释放。
 
 开发契约更新时，同步核对并更新本示例的说明。示例涉及的接口、命令或行为发生变化时，一并修改实现并重新验证加载、探测和打包。
 
