@@ -4,7 +4,7 @@
     "type": "git",
     "url": "git+https://github.com/Alirea10/auto-mas-plugin-ping.git"
   },
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "在 AUTO-MASC 中检测配置目标的 ICMP 连通性",
   "type": "module",
   "main": "./index.mjs",
@@ -31,15 +31,15 @@
     ]
   },
   "peerDependencies": {
-    "@auto-mas/runtime": "^0.13.0",
-    "schemastery": "~3.18.0"
+    "@auto-mas/plugin-sdk": "~0.4.0",
+    "@auto-mas/runtime": "^0.14.0"
   },
   "peerDependenciesMeta": {
+    "@auto-mas/plugin-sdk": {
+      "optional": true
+    },
     "@auto-mas/runtime": {
       "optional": true
     }
-  },
-  "devDependencies": {
-    "schemastery": "3.18.0"
   }
 }
