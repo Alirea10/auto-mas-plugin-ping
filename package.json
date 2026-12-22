@@ -4,7 +4,7 @@
     "type": "git",
     "url": "git+https://github.com/Alirea10/auto-mas-plugin-ping.git"
   },
-  "version": "0.1.2",
+  "version": "0.3.0",
   "author": {
     "name": "Alirea",
     "url": "https://github.com/Alirea10"
@@ -24,12 +24,6 @@
   "engines": {
     "node": ">=24"
   },
-  "dependencies": {
-    "schemastery": "3.18.0"
-  },
-  "bundledDependencies": [
-    "schemastery"
-  ],
   "mas": {
     "hidden": false,
     "status": "developing",
@@ -41,9 +35,13 @@
     ]
   },
   "peerDependencies": {
-    "@auto-mas/runtime": "^0.11.1"
+    "@auto-mas/plugin-sdk": "~0.4.0",
+    "@auto-mas/runtime": "^0.14.0"
   },
   "peerDependenciesMeta": {
+    "@auto-mas/plugin-sdk": {
+      "optional": true
+    },
     "@auto-mas/runtime": {
       "optional": true
     }
