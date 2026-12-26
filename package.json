@@ -32,6 +32,20 @@
     },
     "locales": [
       "zh"
+    ],
+    "services": {
+      "required": [
+        "mas.ui"
+      ]
+    },
+    "levels": [
+      { "kind": "page", "label": "Ping 连通性", "detail": "/plugin-ping", "level": 3 },
+      { "kind": "operation", "label": "ping.status", "level": 3 },
+      { "kind": "operation", "label": "ping.run", "level": 3 },
+      { "kind": "operation", "label": "/api/plugins/ping/v1/run", "level": 4 },
+      { "kind": "config", "label": "target", "level": 4, "readLevel": 4 },
+      { "kind": "config", "label": "timeoutMs", "level": 3, "readLevel": 3 },
+      { "kind": "config", "label": "intervalSeconds", "level": 3, "readLevel": 3 }
     ]
   },
   "peerDependencies": {
