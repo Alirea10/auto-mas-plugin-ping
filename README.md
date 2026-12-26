@@ -43,6 +43,7 @@ curl -X POST http://127.0.0.1:5141/api/plugins/ping/v1/run \
 - `target` 同时声明 `.required()` 和 `.default('127.0.0.1')`。支持此规则的 AUTO-MASC Runtime 会在目标留空时填入默认值，再校验并启动插件。
 - 后端只保留当前探测和最近一次结果。并发触发共用同一个探测。停用或重新应用配置时，插件清除定时器并取消当前探测。
 - `client/index.mjs` 导出 `mount`，通过宿主的 `query` 与 `act` 调用服务，利用取消信号和 `dispose` 清理页面。CSS 限定在插件容器中。
+- Ping 的页面需要实时交互，才自带浏览器模块。只是让用户填设置时用声明式字段，任务队列和随脚本变化的设置用 `ui.formSource` 描述，由宿主绘制。见宿主仓库的 `docs/contracts/ui.md` §2.6。
 
 ## 声明权限等级
 
