@@ -9,7 +9,7 @@
     "name": "Alirea",
     "url": "https://github.com/Alirea10"
   },
-  "description": "在 AUTO-MASC 中检测配置目标的 ICMP 连通性",
+  "description": "在 MASzuran 中检测配置目标的 ICMP 连通性",
   "type": "module",
   "main": "./index.mjs",
   "exports": "./index.mjs",
@@ -28,7 +28,7 @@
     "hidden": false,
     "status": "developing",
     "description": {
-      "zh": "在 AUTO-MASC 中检测配置目标的 ICMP 连通性"
+      "zh": "在 MASzuran 中检测配置目标的 ICMP 连通性"
     },
     "locales": [
       "zh"
