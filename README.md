@@ -1,12 +1,12 @@
 # auto-mas-plugin-ping
 
-MASzuran 开发契约的可运行插件示例，通过 ICMP 探测配置中的目标。WebUI、HTTP 接口和可选的自动巡检共用同一个 Cordis 服务。宿主仓库的契约位于 `.agents/skills/maszuran-development/SKILL.md`。
+MASuzuran 开发契约的可运行插件示例，通过 ICMP 探测配置中的目标。WebUI、HTTP 接口和可选的自动巡检共用同一个 Cordis 服务。宿主仓库的契约位于 `.agents/skills/masuzuran-development/SKILL.md`。
 
 插件市场从 `package.json` 的 `author.name` 显示开发者。复制示例时请替换作者名、个人主页和仓库地址。通过 GitHub Actions 发布也会保留署名。
 
 Ping 是普通第三方开发工作区。宿主将它登记为本地插件；调试官方外仓时使用的 `MAS_OFFICIAL_PLUGIN_WORKSPACES` 只接受宿主登记的官方 ID。官方独立仓也可通过宿主检出目录的 `.mas-data/official-plugin-workspaces.json` 联调。Ping 直接从「加载插件」登记。
 
-维护 Ping 时可单独打开 `external/plugin-ping/`。在 MASzuran 根目录运行 `git -C external/plugin-ping rev-parse --show-toplevel`，即可确认 Ping 的仓根。源码、依赖和提交均在这个仓内管理。
+维护 Ping 时可单独打开 `external/plugin-ping/`。在 MASuzuran 根目录运行 `git -C external/plugin-ping rev-parse --show-toplevel`，即可确认 Ping 的仓根。源码、依赖和提交均在这个仓内管理。
 
 本版支持 Runtime `^0.15.0`。使用 `peerDependencies` 声明 Runtime 与插件 SDK 的兼容范围，两者都由宿主提供。配置构型从 `@auto-mas/plugin-sdk/server/schema` 导入 `Schema`，不直接导入 `schemastery`，插件目录里另装的一份没有 `.level()`。普通工具库使用 `dependencies`，不再将依赖目录写入归档。
 
@@ -22,7 +22,7 @@ Ping 是普通第三方开发工作区。宿主将它登记为本地插件；调
 | `timeoutMs` | `2000` | 地址解析与 ICMP 探测共享的总超时，范围为 100 到 30,000 毫秒。 |
 | `intervalSeconds` | `0` | 自动巡检间隔，范围为 0 到 86,400 秒。设为 0 时关闭。 |
 
-探测由运行 MASzuran 的主机发出。页面的总耗时包含解析及进程运行时间。宿主需要具备发送 ICMP 的权限。Windows 使用系统 `PING.EXE`，Linux 使用 iputils 的 `ping`，macOS 按地址类型使用 `ping` 或 `ping6`。
+探测由运行 MASuzuran 的主机发出。页面的总耗时包含解析及进程运行时间。宿主需要具备发送 ICMP 的权限。Windows 使用系统 `PING.EXE`，Linux 使用 iputils 的 `ping`，macOS 按地址类型使用 `ping` 或 `ping6`。
 
 ## 调用 HTTP 接口
 
@@ -40,7 +40,7 @@ curl -X POST http://127.0.0.1:5141/api/plugins/ping/v1/run \
 ## 从示例学习插件接口
 
 - `index.mjs` 导出 Schemastery `Config`，提供 Cordis 服务，并在依赖 `mas.ui` 的作用域中通过 `ui.client`、`ui.scope` 和 `ui.route` 注册业务页面、查询、动作和 HTTP 接口。
-- `target` 同时声明 `.required()` 和 `.default('127.0.0.1')`。支持此规则的 MASzuran Runtime 会在目标留空时填入默认值，再校验并启动插件。
+- `target` 同时声明 `.required()` 和 `.default('127.0.0.1')`。支持此规则的 MASuzuran Runtime 会在目标留空时填入默认值，再校验并启动插件。
 - 后端只保留当前探测和最近一次结果。并发触发共用同一个探测。停用或重新应用配置时，插件清除定时器并取消当前探测。
 - `client/index.mjs` 导出 `mount`，通过宿主的 `query` 与 `act` 调用服务，利用取消信号和 `dispose` 清理页面。CSS 限定在插件容器中。
 - Ping 的页面需要实时交互，才自带浏览器模块。只是让用户填设置时用声明式字段，任务队列和随脚本变化的设置用 `ui.formSource` 描述，由宿主绘制。见宿主仓库的 `docs/contracts/ui.md` §2.6。
