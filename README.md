@@ -13,7 +13,7 @@ Ping 是普通第三方开发工作区。宿主将它登记为本地插件；调
 ## 在开发实例中加载
 
 1. 将本目录放在主仓库的 `external/plugin-ping`。使用 Node.js 24 或更新版本，在主仓库根目录运行 `corepack yarn dev`。插件从主仓库解析 SDK，不需要单独安装依赖。
-2. 打开终端显示的 WebUI，在「插件配置 → 加载插件」选择 `auto-mas-plugin-ping`，确认信任并加载。
+2. 打开终端显示的 WebUI，在「插件管理 → 加载插件」选择 `auto-mas-plugin-ping`，确认信任并加载。
 3. 在插件详情保存配置，再从侧栏进入「Ping 连通性」，或打开 `/plugin-ping`。点击「立即 Ping」执行探测，点击「刷新状态」读取最新结果。
 
 | 配置键 | 默认值 | 用途 |
@@ -73,7 +73,7 @@ const reportsDirectory = await files.data('reports')
 
 在插件目录运行 `npm ci` 和 `npm pack`。归档只包含入口、探测模块、页面资源和包说明。发布后可以通过市场的 npm 来源安装。
 
-在插件市场按完整包名 `auto-mas-plugin-ping` 搜索，选择版本并安装。若安装流程提示重启，重启 Runtime 后在「插件配置」启用 Ping。[npm 包](https://www.npmjs.com/package/auto-mas-plugin-ping)
+在插件市场按完整包名 `auto-mas-plugin-ping` 搜索，选择版本并安装。若安装流程提示重启，重启 Runtime 后在「插件管理」启用 Ping。[npm 包](https://www.npmjs.com/package/auto-mas-plugin-ping)
 
 市场通过 npm 预检目标依赖树后安装选中的版本。开发其他插件时，应将定时器、连接等资源绑定到 Cordis 作用域，在卸载时释放。
 
