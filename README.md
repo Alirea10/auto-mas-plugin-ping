@@ -58,6 +58,19 @@ curl -X POST http://127.0.0.1:5141/api/plugins/ping/v1/run \
 
 用户是 2 级。Ping 检测与用户的游戏账号无关，所以没有对 2 级开放。涉及游戏账号的插件写 `level: 2`，让用户和管理员编辑同一份账号数据，并在操作的输入中带上 `scriptId` 和 `accountId`，宿主会核对该账号是否授权给调用者。完整规则见宿主仓库的 `docs/contracts/access.md`。
 
+## 扩展插件时访问互联网
+
+Ping 使用 ICMP，不经过代理。如果扩展插件要请求网页或接口，在 `inject` 中声明 `mas.network`，再用绑定插件作用域的客户端。代理由用户在全局设置的「网络」里统一设置，插件停用时没完成的请求会中止：
+
+```js
+import { network } from '@auto-mas/plugin-sdk/server/network'
+
+const { fetch } = network(ctx)
+const response = await fetch('https://example.com/status.json', { signal: AbortSignal.timeout(15_000) })
+```
+
+不要直接调用全局 `fetch` 或引入 `ws`、`axios`，也不要给插件单独加代理设置。完整规则见宿主仓库的 `docs/contracts/network.md`。
+
 ## 扩展插件时保存文件
 
 Ping 的最近一次结果只保存在内存中。如果扩展插件需要保存报告，在 Cordis 组件的 `inject` 中声明 `mas.files`，再使用宿主选定的数据目录。例如以下代码会创建报告目录：
