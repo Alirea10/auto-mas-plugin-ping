@@ -8,7 +8,7 @@ Ping 是普通第三方开发工作区。宿主将它登记为本地插件；调
 
 维护 Ping 时可单独打开 `external/plugin-ping/`。在 MASuzuran 根目录运行 `git -C external/plugin-ping rev-parse --show-toplevel`，即可确认 Ping 的仓根。源码、依赖和提交均在这个仓内管理。
 
-本版支持 Runtime `^0.15.0`。使用 `peerDependencies` 声明 Runtime 与插件 SDK 的兼容范围，两者都由宿主提供。配置构型从 `@auto-mas/plugin-sdk/server/schema` 导入 `Schema`，不直接导入 `schemastery`，插件目录里另装的一份没有 `.level()`。普通工具库使用 `dependencies`，不再将依赖目录写入归档。
+本版支持 Runtime `^0.16.0`。使用 `peerDependencies` 声明 Runtime 与插件 SDK 的兼容范围，两者都由宿主提供。配置构型从 `@auto-mas/plugin-sdk/server/schema` 导入 `Schema`，不直接导入 `schemastery`，插件目录里另装的一份没有 `.level()`。普通工具库使用 `dependencies`，不再将依赖目录写入归档。
 
 ## 在开发实例中加载
 
