@@ -65,10 +65,18 @@ export default {
     const logger = ctx.logger(pageId)
     ctx.provide(serviceId, service)
     ctx.effect(() => {
+      let failure = ''
       logger.info('Ping 检测已启用，目标 %s', config.target)
       const timer = config.intervalSeconds
         ? setInterval(() => {
-          void service.run().catch(error => {
+          void service.run().then(({ lastResult }) => {
+            // 反复失败时同样的原因只记一次，恢复后再记。
+            const reason = lastResult.status === 'reachable' ? '' : lastResult.message
+            if (reason === failure) return
+            if (reason) logger.warn('自动 Ping 检测失败：%s', reason)
+            else logger.info('自动 Ping 检测已恢复')
+            failure = reason
+          }, error => {
             if (service.active) logger.warn('自动 Ping 检测失败：%s', error.message)
           })
         }, config.intervalSeconds * 1000)
